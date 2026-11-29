@@ -5,6 +5,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../constants/image_constants.dart';
 import '../information/yoga_information.dart';
 import 'package:zen_health/constants/color_constants.dart';
+import '../widget/glass_back_button.dart';
 
 class Yoga extends StatelessWidget {
   const Yoga({super.key,required this.bmi,required this.heroTag,});
@@ -19,13 +20,16 @@ class Yoga extends StatelessWidget {
           backgroundColor: Colors.transparent,
           elevation: 0,
           centerTitle: true,
-          title: const Text("Yoga Asana"),
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () {
-              Navigator.pop(context); // Goes back to the previous screen
-            },
+          title: const Text(
+            "Yoga Asana",
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 22,
+              letterSpacing: 1.0,
+              color: AppColors.textDarkGreen,
+            ),
           ),
+          leading: const GlassBackButton(),
         ),
       body: Container(
         width: double.infinity,

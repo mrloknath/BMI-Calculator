@@ -5,6 +5,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../constants/image_constants.dart';
 import '../information/food_information.dart';
 import 'package:zen_health/constants/color_constants.dart';
+import '../widget/glass_back_button.dart';
 
 
 
@@ -25,13 +26,16 @@ class Food extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
-        title: const Text("Food Diet"),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pop(context); // Goes back to the previous screen
-          },
+        title: const Text(
+          "Food Diet",
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 22,
+            letterSpacing: 1.0,
+            color: AppColors.textDarkGreen,
+          ),
         ),
+        leading: const GlassBackButton(),
       ),
       body: Container(
         width: double.infinity,
@@ -44,14 +48,14 @@ class Food extends StatelessWidget {
           )
         ),
         child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(10),
-              scrollDirection: Axis.vertical,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Hero(tag: heroTag,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.zero,
+            scrollDirection: Axis.vertical,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Hero(
+                  tag: heroTag,
                   child: CachedNetworkImage(
                     imageUrl: "${ImageConstants.imageBaseURL}assets/food/food.webp",
                     width: 300,
@@ -65,8 +69,11 @@ class Food extends StatelessWidget {
                       Icons.image_outlined,
                       size: 40,
                     ),
-                  )),
-                  const Wrap(
+                  ),
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
+                  child: Wrap(
                     runSpacing: 20.0,
                     spacing: 30.0,
                     children: [
@@ -75,9 +82,9 @@ class Food extends StatelessWidget {
                       MenuContainer(title: "Snacks", path: "assets/food/snacks.webp",data: snacks,),
                       MenuContainer(title: "Dinner", path: "assets/food/dinner.webp",data: dinner,),
                     ],
-                  )
-                ],
-              ),
+                  ),
+                )
+              ],
             ),
           ),
         ),

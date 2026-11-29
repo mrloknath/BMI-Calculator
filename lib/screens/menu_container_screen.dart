@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 import '../constants/image_constants.dart';
 import 'package:zen_health/constants/color_constants.dart';
+import '../widget/glass_back_button.dart';
 
 class MenuContainerScreen extends StatelessWidget {
   final String path;
@@ -16,15 +17,18 @@ class MenuContainerScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
+        elevation: 0,
         centerTitle: true,
-        title: Text(title),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pop(context); // Goes back to the previous screen
-          },
+        title: Text(
+          title,
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 22,
+            letterSpacing: 1.0,
+            color: AppColors.textDarkGreen,
+          ),
         ),
-
+        leading: const GlassBackButton(),
       ),
       body: SafeArea(
         child: SingleChildScrollView(

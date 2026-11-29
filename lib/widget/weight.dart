@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../provider/provider_weight.dart';
 import 'package:zen_health/constants/color_constants.dart';
+import 'package:zen_health/widget/number_edit_dialog.dart';
 
 class Weight extends StatelessWidget {
   const Weight({super.key, required this.min, required this.max});
@@ -47,26 +48,54 @@ class Weight extends StatelessWidget {
             ),
           ),
           
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: "$weightVal",
-                  style: const TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w800,
-                    color: textSlate,
-                  ),
+          InkWell(
+            onTap: () {
+              showNumberEditDialog(
+                context: context,
+                title: "Edit Weight",
+                unit: "kg",
+                initialValue: weightVal,
+                min: min,
+                max: max,
+                onSaved: (newVal) =>
+                    context.read<ProviderWeight>().changeWeight(newVal),
+              );
+            },
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.65),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: primaryColor.withOpacity(0.2),
+                  width: 1,
                 ),
-                const TextSpan(
-                  text: " kg",
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                    color: primaryColor,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(
+                    "$weightVal",
+                    style: const TextStyle(
+                      fontSize: 34,
+                      fontWeight: FontWeight.w900,
+                      color: textSlate,
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 3),
+                  const Text(
+                    "kg",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: primaryColor,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
 

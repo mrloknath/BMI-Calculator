@@ -7,7 +7,10 @@ import 'package:zen_health/constants/color_constants.dart';
 import 'package:provider/provider.dart';
 import '../provider/provider_male_female.dart';
 import '../provider/provider_weight.dart';
-import '../widget/floating_button_fab.dart';
+import '../health_tips/food.dart';
+import '../health_tips/yoga.dart';
+import '../health_tips/muscle_strength_exercise.dart';
+import '../widget/glass_back_button.dart';
 
 class BmiInfo {
   final String category;
@@ -71,14 +74,15 @@ class BMIResult extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
         title: const Text(
-          "Result",
+          "BMI Result",
           style: TextStyle(
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w800,
             color: Color(0xFF1F2937),
-            fontSize: 22,
+            fontSize: 24,
+            letterSpacing: 1.2,
           ),
         ),
-        leading: const BackButton(color: Color(0xFF1F2937)),
+        leading: const GlassBackButton(),
       ),
       body: Container(
         height: double.infinity,
@@ -94,196 +98,343 @@ class BMIResult extends StatelessWidget {
           ),
         ),
         child: SafeArea(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              // Circular Gauge Display
-              Flexible(
-                flex: 4,
-                child: Center(
-                  child: Container(
-                    width: 200,
-                    height: 200,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white,
-                      boxShadow: [
-                        BoxShadow(
-                          color: info.color.withOpacity(0.25),
-                          blurRadius: 25,
-                          offset: const Offset(0, 10),
-                        ),
-                      ],
-                      border: Border.all(
-                        color: info.color.withOpacity(0.2),
-                        width: 8,
-                      ),
-                    ),
-                    child: Center(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: IntrinsicHeight(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8.0),
                       child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          Text(
-                            "YOUR BMI",
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 1.5,
-                              color: Colors.grey.shade500,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            bmi.toStringAsFixed(1),
-                            style: TextStyle(
-                              fontSize: 52,
-                              fontWeight: FontWeight.w900,
-                              color: info.color,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            info.label.toUpperCase(),
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1,
-                              color: info.color,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-              // Visual character illustration
-              Flexible(
-                flex: 4,
-                child: Consumer<ProviderMaleFemale>(
-                  builder: (context, value, child) {
-                    return CachedNetworkImage(
-                      imageUrl: "${ImageConstants.imageBaseURL}assets/$gender/${gender}_${info.category}.webp",
-                      placeholder: (context, url) => const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.lightGreen,
-                        ),
-                      ),
-                      errorWidget: (context, url, error) => Icon(
-                        Icons.accessibility_new_rounded,
-                        size: 100,
-                        color: info.color,
-                      ),
-                    );
-                  },
-                ),
-              ),
-
-              // Detailed metrics card
-              Flexible(
-                flex: 4,
-                child: Container(
-                  padding: const EdgeInsets.all(20),
-                  margin: const EdgeInsets.symmetric(horizontal: 24),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.85),
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: Colors.white.withOpacity(0.8), width: 1.5),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.03),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: _buildStatItem(
-                              icon: Icons.height_rounded,
-                              label: "Height",
-                              value: "${context.read<ProviderHeight>().height} cm",
-                              color: AppColors.lightGreen,
-                            ),
-                          ),
-                          Expanded(
-                            child: _buildStatItem(
-                              icon: Icons.monitor_weight_outlined,
-                              label: "Weight",
-                              value: "${context.read<ProviderWeight>().weight} kg",
-                              color: AppColors.lightGreen,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 12.0),
-                        child: Divider(height: 1, color: Color(0xFFE5E7EB)),
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: _buildStatItem(
-                              icon: Icons.calendar_today_rounded,
-                              label: "Age",
-                              value: "${context.read<ProviderAge>().age} yr",
-                              color: AppColors.lightGreen,
-                            ),
-                          ),
-                          Expanded(
-                            child: _buildStatItem(
-                              icon: Icons.person_outline_rounded,
-                              label: "Gender",
-                              value: gender == "man" ? "Male" : "Female",
-                              color: AppColors.lightGreen,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: info.color.withOpacity(0.08),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(Icons.info_outline_rounded, color: info.color, size: 18),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                info.description,
-                                style: TextStyle(
-                                  color: info.color.withOpacity(0.9),
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w500,
+                          // Circular Gauge Display
+                          Center(
+                            child: Container(
+                              width: 185,
+                              height: 185,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.white,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: info.color.withOpacity(0.25),
+                                    blurRadius: 25,
+                                    offset: const Offset(0, 10),
+                                  ),
+                                ],
+                                border: Border.all(
+                                  color: info.color.withOpacity(0.2),
+                                  width: 8,
+                                ),
+                              ),
+                              child: Center(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      "YOUR BMI",
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                        letterSpacing: 1.5,
+                                        color: Colors.grey.shade500,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      bmi.toStringAsFixed(1),
+                                      style: TextStyle(
+                                        fontSize: 48,
+                                        fontWeight: FontWeight.w900,
+                                        color: info.color,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      info.label.toUpperCase(),
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 1,
+                                        color: info.color,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+
+                          // Visual character illustration
+                          Consumer<ProviderMaleFemale>(
+                            builder: (context, value, child) {
+                              return SizedBox(
+                                height: 140,
+                                child: CachedNetworkImage(
+                                  imageUrl: "${ImageConstants.imageBaseURL}assets/$gender/${gender}_${info.category}.webp",
+                                  fit: BoxFit.contain,
+                                  placeholder: (context, url) => const Center(
+                                    child: CircularProgressIndicator(
+                                      color: AppColors.lightGreen,
+                                    ),
+                                  ),
+                                  errorWidget: (context, url, error) => Icon(
+                                    Icons.accessibility_new_rounded,
+                                    size: 90,
+                                    color: info.color,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+
+                          // Detailed metrics card
+                          Container(
+                            padding: const EdgeInsets.all(20),
+                            margin: const EdgeInsets.symmetric(horizontal: 24),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.85),
+                              borderRadius: BorderRadius.circular(24),
+                              border: Border.all(color: Colors.white.withOpacity(0.8), width: 1.5),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.03),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: _buildStatItem(
+                                        icon: Icons.height_rounded,
+                                        label: "Height",
+                                        value: "${context.read<ProviderHeight>().height} cm",
+                                        color: AppColors.lightGreen,
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: _buildStatItem(
+                                        icon: Icons.monitor_weight_outlined,
+                                        label: "Weight",
+                                        value: "${context.read<ProviderWeight>().weight} kg",
+                                        color: AppColors.lightGreen,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 12.0),
+                                  child: Divider(height: 1, color: Color(0xFFE5E7EB)),
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: _buildStatItem(
+                                        icon: Icons.calendar_today_rounded,
+                                        label: "Age",
+                                        value: "${context.read<ProviderAge>().age} yr",
+                                        color: AppColors.lightGreen,
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: _buildStatItem(
+                                        icon: Icons.person_outline_rounded,
+                                        label: "Gender",
+                                        value: gender == "man" ? "Male" : "Female",
+                                        color: AppColors.lightGreen,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+                                Container(
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: info.color.withOpacity(0.08),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.info_outline_rounded, color: info.color, size: 18),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(
+                                          info.description,
+                                          style: TextStyle(
+                                            color: info.color.withOpacity(0.9),
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          // Health Tips Options: Food, Yoga, Exercise
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: _buildHealthTipOption(
+                                    context: context,
+                                    title: "Food",
+                                    heroTag: "food",
+                                    imageUrl: "${ImageConstants.imageBaseURL}assets/food/food.webp",
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        PageRouteBuilder(
+                                          transitionDuration: const Duration(seconds: 1),
+                                          pageBuilder: (context, animation, secondaryAnimation) =>
+                                              Food(bmi: bmi, heroTag: "food"),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: _buildHealthTipOption(
+                                    context: context,
+                                    title: "Yoga",
+                                    heroTag: "yoga",
+                                    imageUrl: "${ImageConstants.imageBaseURL}assets/yoga/yoga.png",
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        PageRouteBuilder(
+                                          transitionDuration: const Duration(seconds: 1),
+                                          pageBuilder: (context, animation, secondaryAnimation) =>
+                                              Yoga(bmi: bmi, heroTag: "yoga"),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: _buildHealthTipOption(
+                                    context: context,
+                                    title: "Exercise",
+                                    heroTag: "mse",
+                                    imageUrl: "${ImageConstants.imageBaseURL}assets/muscle_strength_exercise/muscle_strength_exercise.png",
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        PageRouteBuilder(
+                                          transitionDuration: const Duration(seconds: 1),
+                                          pageBuilder: (context, animation, secondaryAnimation) =>
+                                              MuscleStrengthExercise(bmi: bmi, heroTag: "mse"),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
+                ),
+              );
+            },
+          ),
+        ),
+      )
+      );
+  }
+
+  Widget _buildHealthTipOption({
+    required BuildContext context,
+    required String title,
+    required String heroTag,
+    required String imageUrl,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.85),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: Colors.white.withOpacity(0.8),
+              width: 1.5,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.03),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Hero(
+                tag: heroTag,
+                child: CachedNetworkImage(
+                  imageUrl: imageUrl,
+                  width: 38,
+                  height: 38,
+                  fit: BoxFit.contain,
+                  placeholder: (context, url) => const Center(
+                    child: SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.lightGreen,
+                      ),
+                    ),
+                  ),
+                  errorWidget: (context, url, error) => const Icon(
+                    Icons.image_outlined,
+                    size: 32,
+                    color: AppColors.lightGreen,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 0.5,
+                  color: AppColors.textSlate,
                 ),
               ),
             ],
           ),
         ),
       ),
-      floatingActionButton: FloatingButtonFab(
-        color: info.color,
-        bmi: bmi,
-      ),
     );
+  }
   }
 
   Widget _buildStatItem({
@@ -329,4 +480,3 @@ class BMIResult extends StatelessWidget {
       ],
     );
   }
-}

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../provider/provider_age.dart';
 import 'package:zen_health/constants/color_constants.dart';
+import 'package:zen_health/widget/number_edit_dialog.dart';
 
 class Age extends StatelessWidget {
   const Age({super.key, required this.min, required this.max});
@@ -47,26 +48,54 @@ class Age extends StatelessWidget {
             ),
           ),
           
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: "$ageVal",
-                  style: const TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w800,
-                    color: textSlate,
-                  ),
+          InkWell(
+            onTap: () {
+              showNumberEditDialog(
+                context: context,
+                title: "Edit Age",
+                unit: "yr",
+                initialValue: ageVal,
+                min: min,
+                max: max,
+                onSaved: (newVal) =>
+                    context.read<ProviderAge>().changeAge(newVal),
+              );
+            },
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.65),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: primaryColor.withOpacity(0.2),
+                  width: 1,
                 ),
-                const TextSpan(
-                  text: " yr",
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                    color: primaryColor,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(
+                    "$ageVal",
+                    style: const TextStyle(
+                      fontSize: 34,
+                      fontWeight: FontWeight.w900,
+                      color: textSlate,
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 3),
+                  const Text(
+                    "yr",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: primaryColor,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
 
