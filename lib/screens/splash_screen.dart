@@ -77,7 +77,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       ],
                     ),
                     child: Image.asset(
-                      'assets/images/splashscreen.png',
+                      'assets/images/splashscreen.webp',
                       errorBuilder: (context, error, stackTrace) => const Icon(
                         Icons.health_and_safety,
                         size: 120,

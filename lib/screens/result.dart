@@ -164,7 +164,7 @@ class BMIResult extends StatelessWidget {
                 child: Consumer<ProviderMaleFemale>(
                   builder: (context, value, child) {
                     return CachedNetworkImage(
-                      imageUrl: "${ImageConstants.imageBaseURL}assets/$gender/${gender}_${info.category}.png",
+                      imageUrl: "${ImageConstants.imageBaseURL}assets/$gender/${gender}_${info.category}.webp",
                       placeholder: (context, url) => const Center(
                         child: CircularProgressIndicator(
                           color: AppColors.lightGreen,

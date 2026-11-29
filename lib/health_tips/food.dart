@@ -53,7 +53,7 @@ class Food extends StatelessWidget {
                 children: [
                   Hero(tag: heroTag,
                   child: CachedNetworkImage(
-                    imageUrl: "${ImageConstants.imageBaseURL}assets/food/food.png",
+                    imageUrl: "${ImageConstants.imageBaseURL}assets/food/food.webp",
                     width: 300,
                     height: 300,
                     placeholder: (context, url) => const Center(
@@ -70,10 +70,10 @@ class Food extends StatelessWidget {
                     runSpacing: 20.0,
                     spacing: 30.0,
                     children: [
-                      MenuContainer(title: "Breakfast", path: "assets/food/morning.png",data: breakfast,),
-                      MenuContainer(title: "Lunch", path: "assets/food/lunch.png",data: lunch,),
-                      MenuContainer(title: "Snacks", path: "assets/food/snacks.png",data: snacks,),
-                      MenuContainer(title: "Dinner", path: "assets/food/dinner.png",data: dinner,),
+                      MenuContainer(title: "Breakfast", path: "assets/food/morning.webp",data: breakfast,),
+                      MenuContainer(title: "Lunch", path: "assets/food/lunch.webp",data: lunch,),
+                      MenuContainer(title: "Snacks", path: "assets/food/snacks.webp",data: snacks,),
+                      MenuContainer(title: "Dinner", path: "assets/food/dinner.webp",data: dinner,),
                     ],
                   )
                 ],

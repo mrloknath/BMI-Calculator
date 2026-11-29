@@ -50,9 +50,9 @@ class _FloatingButtonFabState extends State<FloatingButtonFab> {
                 );
               },
             child: Hero(tag: "food",
-            // child: Image.asset("assets/food/food.png", width: 30,height:30)),
+            // child: Image.asset("assets/food/food.webp", width: 30,height:30)),
             child: CachedNetworkImage(
-              imageUrl: "${ImageConstants.imageBaseURL}assets/food/food.png",
+              imageUrl: "${ImageConstants.imageBaseURL}assets/food/food.webp",
               width: 30,
               height: 30,
               placeholder: (context, url) => const Center(

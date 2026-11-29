@@ -6,11 +6,11 @@ class ImageConstants {
 
   static const List<String> allImages = [
     // food main & options
-    "assets/food/food.png",
-    "assets/food/morning.png",
-    "assets/food/lunch.png",
-    "assets/food/snacks.png",
-    "assets/food/dinner.png",
+    "assets/food/food.webp",
+    "assets/food/morning.webp",
+    "assets/food/lunch.webp",
+    "assets/food/snacks.webp",
+    "assets/food/dinner.webp",
 
     // muscle strength main & options
     "assets/muscle_strength_exercise/muscle_strength_exercise.png",
@@ -33,16 +33,16 @@ class ImageConstants {
     "assets/yoga/vriksasana.gif",
 
     // result illustrations for man
-    "assets/man/man_underweight.png",
-    "assets/man/man_normal.png",
-    "assets/man/man_overweight.png",
-    "assets/man/man_obesity.png",
+    "assets/man/man_underweight.webp",
+    "assets/man/man_normal.webp",
+    "assets/man/man_overweight.webp",
+    "assets/man/man_obesity.webp",
 
     // result illustrations for women
-    "assets/women/women_underweight.png",
-    "assets/women/women_normal.png",
-    "assets/women/women_overweight.png",
-    "assets/women/women_obesity.png",
+    "assets/women/women_underweight.webp",
+    "assets/women/women_normal.webp",
+    "assets/women/women_overweight.webp",
+    "assets/women/women_obesity.webp",
   ];
 
   static void precacheAllImages(BuildContext context) {
